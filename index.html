@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中耀博研 · 天津中耀博研生物医药有限公司</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+SC:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #f5f1ea;
+  --cream2:   #ede8de;
+  --cream3:   #e5dfd2;
+  --ink:      #1c1a16;
+  --ink2:     #3d3a33;
+  --ink3:     #7a7268;
+  --ink4:     #a89f92;
+  --sage:     #5c6b52;
+  --sage2:    #7a8c6e;
+  --gold:     #9e7e45;
+  --gold2:    #c4a06a;
+  --divider:  rgba(28,26,22,0.10);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'PingFang SC', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── CURSOR DOT ─── */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease, opacity 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 52px; height: 68px;
+  background: rgba(245,241,234,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--divider);
+}
+.nav-brand {
+  display: flex; flex-direction: column; gap: 1px;
+  text-decoration: none;
+}
+.nav-brand-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px; font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.nav-brand-en {
+  font-size: 9px; font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--ink3);
+  text-transform: uppercase;
+}
+.nav-center {
+  display: flex; gap: 40px; list-style: none;
+}
+.nav-center a {
+  font-size: 12px; font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-center a:hover { color: var(--gold); }
+.nav-right {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  padding: 9px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s;
+  text-transform: uppercase;
+}
+.nav-right:hover { background: var(--ink); color: var(--cream); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  padding-top: 68px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 52px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(120px, 18vw, 220px);
+  font-weight: 300;
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(28,26,22,0.06);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  top: 50%; transform: translateY(-50%);
+}
+.hero-eyebrow {
+  font-size: 10px; font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  position: relative;
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--gold2);
+  opacity: 0.6;
+}
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 32px;
+  position: relative;
+}
+.hero-title em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--sage);
+}
+.hero-body {
+  font-size: 15px; font-weight: 300;
+  color: var(--ink3);
+  max-width: 520px;
+  line-height: 2;
+  margin-bottom: 52px;
+  position: relative;
+}
+.hero-actions {
+  display: flex; gap: 20px; align-items: center;
+  position: relative;
+}
+.btn-primary {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--ink);
+  padding: 15px 36px;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+.btn-primary:hover { background: var(--sage); }
+.btn-text {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  text-decoration: none;
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-text:hover { color: var(--gold); border-color: var(--gold2); }
+
+.hero-stats {
+  border-top: 1px solid var(--divider);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.hero-stat {
+  padding: 32px 40px;
+  text-align: center;
+  border-right: 1px solid var(--divider);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px; font-weight: 300;
+  color: var(--ink); line-height: 1;
+  margin-bottom: 6px;
+}
+.hero-stat-n span { color: var(--gold2); font-size: 28px; }
+.hero-stat-l {
+  font-size: 11px; letter-spacing: 0.1em;
+  color: var(--ink3);
+}
+.hero-stat-s {
+  font-size: 10px; color: var(--gold);
+  letter-spacing: 0.08em; margin-top: 3px;
+}
+
+/* ─── SECTION COMMONS ─── */
+.section-label {
+  font-size: 10px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px; font-weight: 400;
+}
+.section-heading {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(26px, 3.5vw, 42px);
+  font-weight: 300; line-height: 1.35;
+  letter-spacing: 0.02em; color: var(--ink);
+}
+.section-heading em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 1.2em;
+  color: var(--sage2);
+}
+
+/* ─── PHILOSOPHY ─── */
+#philosophy {
+  background: var(--ink);
+  padding: 120px 52px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+#philosophy .section-label { color: var(--gold2); }
+#philosophy .section-heading { color: var(--cream); }
+#philosophy .section-heading em { color: var(--sage2); }
+.philosophy-body {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 17px; font-weight: 300;
+  color: rgba(245,241,234,0.72);
+  line-height: 2.1;
+  margin-top: 28px;
+}
+.philosophy-body strong { color: var(--gold2); font-weight: 300; }
+.philosophy-pillars {
+  display: flex; flex-direction: column; gap: 0;
+}
+.pillar {
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(245,241,234,0.08);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.pillar:first-child { padding-top: 0; }
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 300; font-style: italic;
+  color: rgba(245,241,234,0.2); line-height: 1;
+  padding-top: 4px;
+}
+.pillar-title {
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--cream); margin-bottom: 8px;
+}
+.pillar-body {
+  font-size: 13px; font-weight: 300;
+  color: rgba(245,241,234,0.55);
+  line-height: 1.75;
+}
+
+/* ─── INGREDIENTS ─── */
+#ingredients { padding: 120px 52px; }
+.ingredients-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 72px;
+  align-items: end;
+}
+.ingredients-intro {
+  font-size: 14px; font-weight: 300;
+  color: var(--ink3);
+  line-height: 1.9;
+  margin-top: 24px;
+}
+.ingredients-nav {
+  display: flex; flex-direction: column;
+  gap: 2px; align-self: end;
+}
+.ing-tab {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--divider);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ing-tab:hover .ing-tab-name { color: var(--gold); }
+.ing-tab.active { border-bottom-color: var(--gold); }
+.ing-tab.active .ing-tab-name { color: var(--gold); }
+.ing-tab-name {
+  font-size: 13px; letter-spacing: 0.08em;
+  color: var(--ink2); transition: color 0.2s;
+}
+.ing-tab-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 300;
+  color: var(--ink4);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--divider);
+  border: 1px solid var(--divider);
+}
+.ing-card {
+  background: var(--cream);
+  padding: 36px 32px;
+  cursor: pointer;
+  transition: background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.ing-card:hover { background: #fff; }
+.ing-card::after {
+  content: '→';
+  position: absolute;
+  bottom: 28px; right: 28px;
+  font-size: 16px; color: var(--gold2);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.25s;
+}
+.ing-card:hover::after { opacity: 1; transform: translateX(0); }
+.ing-cat {
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 12px; font-weight: 500;
+}
+.ing-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--ink); line-height: 1.4;
+  margin-bottom: 12px;
+}
+.ing-desc {
+  font-size: 12px; color: var(--ink3);
+  line-height: 1.7; margin-bottom: 18px;
+}
+.ing-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.ing-tag {
+  font-size: 9px; letter-spacing: 0.1em;
+  padding: 4px 10px;
+  background: var(--cream2); color: var(--ink2);
+}
+.ing-patent {
+  position: absolute; top: 20px; right: 20px;
+  font-size: 8px; letter-spacing: 0.12em;
+  color: var(--gold); border: 1px solid var(--gold2);
+  padding: 3px 8px; opacity: 0.85;
+  text-transform: uppercase;
+}
+
+/* ─── PATENTS ─── */
+#patents {
+  background: var(--cream2);
+  padding: 120px 52px;
+}
+.patents-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 100px;
+  margin-top: 64px;
+}
+.patents-left {}
+.patents-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 300; font-style: italic;
+  line-height: 1.6; color: var(--ink2);
+  margin-bottom: 36px;
+  padding-left: 24px;
+  border-left: 2px solid var(--gold2);
+}
+.patents-body {
+  font-size: 13px; font-weight: 300;
+  color: var(--ink3); line-height: 1.9;
+  margin-bottom: 40px;
+}
+.patent-counts {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--divider);
+  border: 1px solid var(--divider);
+}
+.patent-count-cell {
+  background: var(--cream);
+  padding: 28px 24px; text-align: center;
+}
+.patent-count-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300;
+  color: var(--ink); line-height: 1;
+  margin-bottom: 6px;
+}
+.patent-count-n span { font-size: 28px; color: var(--gold2); }
+.patent-count-l {
+  font-size: 11px; letter-spacing: 0.1em;
+  color: var(--ink3);
+}
+
+.patent-rows { display: flex; flex-direction: column; }
+.patent-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 90px;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--divider);
+  align-items: start;
+}
+.patent-badge {
+  font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 0; text-align: center;
+  font-weight: 500;
+}
+.patent-badge.inv { background: var(--sage); color: var(--cream); }
+.patent-badge.util { background: var(--cream3); color: var(--ink2); border: 1px solid var(--divider); }
+.patent-name {
+  font-size: 13px; color: var(--ink); line-height: 1.6;
+  padding-top: 2px;
+}
+.patent-scope {
+  font-size: 10px; letter-spacing: 0.08em;
+  color: var(--gold); text-align: right;
+  padding-top: 4px;
+}
+.patents-more {
+  font-size: 11px; color: var(--ink3);
+  padding-top: 20px;
+  letter-spacing: 0.06em;
+}
+
+/* ─── EFFICACY ─── */
+#efficacy { padding: 120px 52px; }
+.efficacy-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+  align-items: start;
+}
+.efficacy-body {
+  font-size: 14px; font-weight: 300;
+  color: var(--ink3); line-height: 1.9;
+  margin-top: 24px;
+}
+.efficacy-highlights {
+  display: flex; flex-direction: column; gap: 0;
+}
+.efficacy-hl {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--divider);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.efficacy-hl-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 300;
+  color: var(--sage); line-height: 1;
+}
+.efficacy-hl-n sup { font-size: 18px; }
+.efficacy-hl-title {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink); margin-bottom: 4px;
+}
+.efficacy-hl-desc {
+  font-size: 12px; color: var(--ink3); line-height: 1.6;
+}
+.efficacy-hl-src {
+  font-size: 10px; color: var(--gold);
+  margin-top: 4px; letter-spacing: 0.06em;
+}
+
+.efficacy-cats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--divider);
+  border: 1px solid var(--divider);
+}
+.efficacy-cat {
+  background: var(--cream);
+  padding: 40px 24px;
+  text-align: center;
+}
+.efficacy-cat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 300;
+  color: var(--ink); line-height: 1;
+  margin-bottom: 8px;
+}
+.efficacy-cat-n span { font-size: 24px; color: var(--gold2); }
+.efficacy-cat-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px; font-weight: 300;
+  color: var(--ink); margin-bottom: 4px;
+}
+.efficacy-cat-label {
+  font-size: 10px; letter-spacing: 0.08em;
+  color: var(--ink4);
+}
+
+/* ─── INSIGHTS / BLOG ─── */
+#insights {
+  background: var(--ink);
+  padding: 120px 52px;
+}
+#insights .section-label { color: var(--gold2); }
+#insights .section-heading { color: var(--cream); }
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(245,241,234,0.08);
+  margin-top: 64px;
+  border: 1px solid rgba(245,241,234,0.08);
+}
+.insight-card {
+  background: rgba(245,241,234,0.03);
+  padding: 40px 36px;
+  text-decoration: none;
+  transition: background 0.25s;
+  display: block;
+}
+.insight-card:hover { background: rgba(245,241,234,0.07); }
+.insight-meta {
+  display: flex; gap: 12px; align-items: center;
+  margin-bottom: 22px;
+}
+.insight-tag {
+  font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold2); font-weight: 500;
+}
+.insight-date {
+  font-size: 10px; color: rgba(245,241,234,0.3);
+  letter-spacing: 0.06em;
+}
+.insight-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px; font-weight: 300;
+  color: var(--cream); line-height: 1.55;
+  margin-bottom: 14px;
+}
+.insight-excerpt {
+  font-size: 12px; font-weight: 300;
+  color: rgba(245,241,234,0.5);
+  line-height: 1.8; margin-bottom: 28px;
+}
+.insight-arrow {
+  font-size: 11px; letter-spacing: 0.12em;
+  color: var(--gold2); text-transform: uppercase;
+}
+
+/* ─── CONTACT ─── */
+#contact { padding: 120px 52px; }
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  margin-top: 64px;
+  align-items: start;
+}
+.contact-left h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px; font-weight: 300;
+  color: var(--ink); line-height: 1.7;
+  margin-bottom: 36px;
+}
+.contact-items { display: flex; flex-direction: column; gap: 0; }
+.contact-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--divider);
+  align-items: start;
+}
+.contact-item:last-child { border-bottom: none; }
+.contact-key {
+  font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold); padding-top: 3px;
+}
+.contact-val {
+  font-size: 13px; color: var(--ink2); line-height: 1.7;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group label {
+  font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--cream2);
+  border: 1px solid transparent;
+  color: var(--ink); padding: 13px 16px;
+  font-size: 13px; font-family: inherit;
+  outline: none; transition: border-color 0.2s;
+  resize: vertical; appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold2); }
+.form-submit {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cream); background: var(--ink);
+  border: none; padding: 16px 40px;
+  cursor: pointer; align-self: flex-start;
+  transition: background 0.25s;
+  margin-top: 6px;
+}
+.form-submit:hover { background: var(--sage); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 40px 52px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(245,241,234,0.08);
+}
+.footer-brand {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px; font-weight: 300;
+  letter-spacing: 0.12em; color: rgba(245,241,234,0.5);
+}
+.footer-right {
+  display: flex; gap: 28px;
+}
+.footer-right a {
+  font-size: 11px; letter-spacing: 0.08em;
+  color: rgba(245,241,234,0.35); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-right a:hover { color: var(--gold2); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(28,26,22,0.65);
+  z-index: 800; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--cream); padding: 56px;
+  max-width: 460px; width: 92%;
+  position: relative;
+}
+.modal-close {
+  position: absolute; top: 18px; right: 22px;
+  font-size: 20px; cursor: pointer;
+  color: var(--ink3); background: none; border: none;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--ink); }
+.modal-label {
+  font-size: 9px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+}
+.modal-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 26px; font-weight: 300;
+  color: var(--ink); margin-bottom: 6px;
+  line-height: 1.4;
+}
+.modal-sub { font-size: 12px; color: var(--ink3); margin-bottom: 32px; line-height: 1.7; }
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.modal-form input, .modal-form select, .modal-form textarea {
+  background: var(--cream2); border: 1px solid transparent;
+  color: var(--ink); padding: 12px 15px;
+  font-size: 13px; font-family: inherit;
+  outline: none; resize: vertical; appearance: none;
+  transition: border-color 0.2s;
+}
+.modal-form input:focus, .modal-form select:focus { border-color: var(--gold2); }
+.modal-submit {
+  background: var(--ink); color: var(--cream);
+  border: none; padding: 14px;
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer; font-weight: 500;
+  transition: background 0.25s; margin-top: 4px;
+}
+.modal-submit:hover { background: var(--sage); }
+.modal-success {
+  display: none; text-align: center; padding: 32px 0;
+}
+.modal-success-icon {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-style: italic;
+  color: var(--sage); margin-bottom: 16px; display: block;
+}
+.modal-success h3 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px; font-weight: 300; margin-bottom: 10px;
+}
+.modal-success p { font-size: 12px; color: var(--ink3); line-height: 1.7; }
+
+/* ─── FADE UP ─── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-center { display: none; }
+  #philosophy, .ingredients-header,
+  .patents-layout, .efficacy-intro-grid,
+  .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+  #hero, #philosophy, #ingredients, #patents, #efficacy,
+  #insights, #contact { padding: 80px 24px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .ingredients-grid { grid-template-columns: 1fr 1fr; }
+  .efficacy-cats { grid-template-columns: repeat(3, 1fr); }
+  .insights-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+  .hero-bg-text { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-zh">中耀博研</span>
+    <span class="nav-brand-en">Zhongyao Boyan</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#philosophy">我们的信念</a></li>
+    <li><a href="#ingredients">原料中心</a></li>
+    <li><a href="#patents">专利体系</a></li>
+    <li><a href="#efficacy">功效验证</a></li>
+    <li><a href="#insights">研究洞察</a></li>
+    <li><a href="#contact">联系我们</a></li>
+  </ul>
+  <a href="#" class="nav-right" onclick="openModal(); return false;">申请样品</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-main">
+    <div class="hero-bg-text">Fermentation</div>
+    <p class="hero-eyebrow">天津中耀博研生物医药有限公司</p>
+    <h1 class="hero-title">
+      自然界将最珍贵的东西<br>
+      藏在<em>最不易被发现的地方</em>
+    </h1>
+    <p class="hero-body">
+      我们寻找它们——从海拔4718米的纳木错，到千年本草典籍的深处——
+      然后用现代发酵科学，将这份珍贵转化为配方师手中可用的力量。
+    </p>
+    <div class="hero-actions">
+      <a href="#ingredients" class="btn-primary">探索原料</a>
+      <a href="#philosophy" class="btn-text">了解我们的信念 →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-n"><span class="counter" data-target="55">0</span><span>+</span></div>
+      <div class="hero-stat-l">原料品类</div>
+      <div class="hero-stat-s">发酵 · 草本 · 功效成分</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-n"><span class="counter" data-target="41">0</span><span>+</span></div>
+      <div class="hero-stat-l">第三方功效检测</div>
+      <div class="hero-stat-s">权威机构认证</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-n"><span class="counter" data-target="30">0</span><span>+</span></div>
+      <div class="hero-stat-l">发明与实用新型专利</div>
+      <div class="hero-stat-s">自主知识产权</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-n"><span class="counter" data-target="20">0</span><span>+</span></div>
+      <div class="hero-stat-l">年深耕经验</div>
+      <div class="hero-stat-s">生物活性成分研发</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="reveal">
+    <p class="section-label">Our Philosophy</p>
+    <h2 class="section-heading">
+      东方智慧的<em>现代翻译</em>
+    </h2>
+    <p class="philosophy-body">
+      发酵，是东方文明最古老的生物转化智慧。<br>
+      豆腐、酱油、米酒——中国人用发酵驯化自然已逾千年。<br><br>
+      我们只是将这份智慧，带进了<strong>护肤配方</strong>的世界。<br>
+      用现代生物信息学，让一颗大豆在72小时内释放出<strong>614种活性代谢物</strong>。<br>
+      用专利菌株，让极端环境孕育的生命力，成为肌肤修护的力量。
+    </p>
+  </div>
+  <div class="philosophy-pillars reveal">
+    <div class="pillar">
+      <div class="pillar-num">一</div>
+      <div>
+        <div class="pillar-title">溯源 · 从自然中寻找答案</div>
+        <div class="pillar-body">每款原料都有完整的产地与植物溯源——从纳木错湖底泥到中原草本田野，我们相信，了解一种原料的来处，才能真正理解它的价值。</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">二</div>
+      <div>
+        <div class="pillar-title">转化 · 用科学放大自然的力量</div>
+        <div class="pillar-body">专利发酵工艺与超临界提取技术，将植物中低浓度、难吸收的活性物转化为高效、稳定的护肤成分。科学不是对抗自然，而是读懂自然的语言。</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">三</div>
+      <div>
+        <div class="pillar-title">验证 · 每一个功效声称都有数据支撑</div>
+        <div class="pillar-body">41款原料通过权威第三方机构功效检测，安全毒理报告完整开放。我们认为，原料供应商的责任，是让品牌方对每一个成分声称充满信心。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section id="ingredients">
+  <div class="ingredients-header">
+    <div class="reveal">
+      <p class="section-label">Ingredients</p>
+      <h2 class="section-heading">原料<em>中心</em></h2>
+      <p class="ingredients-intro">
+        55款生物活性原料，覆盖发酵精华、东方草本、功效单体与花萃纯露四大品类。
+        每款原料附有完整技术文档、功效报告及参考配方，为品牌方提供开箱即用的成分解决方案。
+      </p>
+    </div>
+    <div class="ingredients-nav reveal">
+      <div class="ing-tab active" onclick="switchIngTab('ferment', this)">
+        <span class="ing-tab-name">发酵系列</span>
+        <span class="ing-tab-count">18</span>
+      </div>
+      <div class="ing-tab" onclick="switchIngTab('botanical', this)">
+        <span class="ing-tab-name">东方草本</span>
+        <span class="ing-tab-count">16</span>
+      </div>
+      <div class="ing-tab" onclick="switchIngTab('functional', this)">
+        <span class="ing-tab-name">功效成分</span>
+        <span class="ing-tab-count">10</span>
+      </div>
+      <div class="ing-tab" onclick="switchIngTab('floral', this)">
+        <span class="ing-tab-name">花萃纯露</span>
+        <span class="ing-tab-count">8</span>
+      </div>
+      <div class="ing-tab" onclick="switchIngTab('oil', this)">
+        <span class="ing-tab-name">植物油脂</span>
+        <span class="ing-tab-count">6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FERMENT -->
+  <div id="tab-ferment" class="tab-panel active">
+    <div class="ingredients-grid">
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">大豆发酵</div>
+        <div class="ing-name">豆酵源</div>
+        <div class="ing-desc">专利菌株CGMCC No.26537 × 大豆，72小时发酵转化出614种活性代谢物。双重保湿机制，温和零刺激。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗氧化</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">松茸发酵</div>
+        <div class="ing-name">松茸精萃</div>
+        <div class="ing-desc">专利发酵培养基工艺，深度提取松茸多糖与活性肽，兼具保湿与抗皱功效。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗皱紧致</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">香菇菌丝</div>
+        <div class="ing-name">香菇菌丝发酵因子</div>
+        <div class="ing-desc">专利制备方法，发酵液富含β-葡聚糖，显著修护皮肤屏障，缓解敏感。</div>
+        <div class="ing-tags"><span class="ing-tag">修护屏障</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">乳酸杆菌</div>
+        <div class="ing-name">乳酸杆菌发酵产物</div>
+        <div class="ing-desc">系统安全性全套检测通过，后生元概念代表成分，调节皮肤微生态，温和适配敏感肌配方。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span><span class="ing-tag">微生态调节</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">海葡萄发酵</div>
+        <div class="ing-name">海葡萄发酵液</div>
+        <div class="ing-desc">益生菌发酵专利工艺，富含海洋多糖，深海植物与益生菌双重加持，保湿舒缓效果显著。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">灵芝发酵</div>
+        <div class="ing-name">灵芝发酵液</div>
+        <div class="ing-desc">灵芝三萜与多糖经发酵转化后生物利用度大幅提升，保湿与抗皱紧致功效兼备。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗皱紧致</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTANICAL -->
+  <div id="tab-botanical" class="tab-panel">
+    <div class="ingredients-grid">
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">人参</div>
+        <div class="ing-name">百草之王·人参提取物</div>
+        <div class="ing-desc">千年本草之首，人参皂苷自组装复合液，兼顾人参酵萃精华液，发酵与提取双版本可选。</div>
+        <div class="ing-tags"><span class="ing-tag">抗皱紧致</span><span class="ing-tag">保湿</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">藏红花</div>
+        <div class="ing-name">藏红花精粹液</div>
+        <div class="ing-desc">世界最贵香料进入护肤配方，番红花油同步供应，高原稀缺植物活性精华。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗皱紧致</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">石斛</div>
+        <div class="ing-name">石斛提取物</div>
+        <div class="ing-desc">九大仙草之首，石斛多糖与生物碱兼备，提取物与发酵版本双线供应，保湿舒缓修护三效合一。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span><span class="ing-tag">修护</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">肉苁蓉</div>
+        <div class="ing-name">肉苁蓉提取液</div>
+        <div class="ing-desc">沙漠人参之称，苯乙醇苷类成分显著，发酵版本同步供应，滋养修护型配方首选。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">修护</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">峨参</div>
+        <div class="ing-name">峨参发酵液</div>
+        <div class="ing-desc">专利抗蓝光护肤配方核心成分，峨参提取物协同发酵工艺，现代数字时代护肤新命题。</div>
+        <div class="ing-tags"><span class="ing-tag">抗蓝光</span><span class="ing-tag">保湿</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">双黄</div>
+        <div class="ing-name">双黄（黄连·黄檗）提取物</div>
+        <div class="ing-desc">中药经典抗炎祛痘组合，黄连素与黄柏碱协同作用，温和控油，适配敏感痘肌配方。</div>
+        <div class="ing-tags"><span class="ing-tag">祛痘</span><span class="ing-tag">控油</span><span class="ing-tag">抗炎</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNCTIONAL -->
+  <div id="tab-functional" class="tab-panel">
+    <div class="ingredients-grid">
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">抗蓝光</div>
+        <div class="ing-name">蓝御因</div>
+        <div class="ing-desc">峨参提取物专利组合物，专为数字时代蓝光防护设计，修护与防护双维度功效。</div>
+        <div class="ing-tags"><span class="ing-tag">抗蓝光</span><span class="ing-tag">修护</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">光老化防护</div>
+        <div class="ing-name">光护因</div>
+        <div class="ing-desc">倒捻子素复合纳米胶束专利技术，防光老化功效与保湿兼备，配方师高端抗老首选。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">防光老化</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">抗氧化</div>
+        <div class="ing-name">白藜芦醇</div>
+        <div class="ing-desc">专利稳定性提升技术突破白藜芦醇易氧化降解的行业难题，活性保持率显著提升。</div>
+        <div class="ing-tags"><span class="ing-tag">抗氧化</span><span class="ing-tag">抗皱</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">舒压护肤</div>
+        <div class="ing-name">GABA酵母能量精粹</div>
+        <div class="ing-desc">γ-氨基丁酸与酵母发酵的现代护肤前沿成分，抗压舒缓，顺应情绪护肤新趋势。</div>
+        <div class="ing-tags"><span class="ing-tag">舒缓</span><span class="ing-tag">抗压护肤</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">控油祛痘</div>
+        <div class="ing-name">苦参碱</div>
+        <div class="ing-desc">苦参根提取经典活性物，中药控痘温和路径，较合成类控油成分刺激性更低。</div>
+        <div class="ing-tags"><span class="ing-tag">舒缓</span><span class="ing-tag">控油</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">抗糖化多肽</div>
+        <div class="ing-name">脱羧肌肽</div>
+        <div class="ing-desc">新型抗糖化多肽成分，抑制AGEs形成，配合紧致类原料使用效果协同倍增。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗皱紧致</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLORAL -->
+  <div id="tab-floral" class="tab-panel">
+    <div class="ingredients-grid">
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">玫瑰纯露</div>
+        <div class="ing-desc">90%高浓度蒸馏纯露，保留完整玫瑰水溶性活性成分，清新轻盈，天然香气。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">桃花纯露</div>
+        <div class="ing-desc">桃花黄酮类成分丰富，传统美白提亮认知结合现代纯露工艺，东方意境配方佳选。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">提亮</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">蓝莲花纯露</div>
+        <div class="ing-desc">尼罗河圣花，稀缺蓝莲花水溶活性物，高纯度蒸馏保留完整植物能量。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">白茶露</div>
+        <div class="ing-desc">未经氧化的白毫芽叶提取，茶多酚保留最完整，轻盈抗氧化，适配高端精华配方。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">抗氧化</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">薰衣草纯露</div>
+        <div class="ing-desc">90%浓度蒸馏纯露，天然芳香舒缓成分，多款产品安全性认证，适配全线产品。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">纯露系列</div>
+        <div class="ing-name">田野薄荷纯露</div>
+        <div class="ing-desc">天然薄荷醇来源，清爽控油双效，适配夏季清洁系列与男士护肤配方。</div>
+        <div class="ing-tags"><span class="ing-tag">清洁</span><span class="ing-tag">清爽控油</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OIL -->
+  <div id="tab-oil" class="tab-panel">
+    <div class="ingredients-grid">
+      <div class="ing-card" onclick="openModal()">
+        <span class="ing-patent">专利</span>
+        <div class="ing-cat">山茶籽油</div>
+        <div class="ing-name">植酶山茶籽油</div>
+        <div class="ing-desc">山茶花籽油发酵物透皮促渗专利技术，突破油脂吸收壁垒，活性成分皮肤渗透率大幅提升。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">修护</span><span class="ing-tag">促渗</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">牡丹籽油</div>
+        <div class="ing-name">酶制牡丹籽油</div>
+        <div class="ing-desc">酶法冷榨保留原始活性，α-亚麻酸含量高，东方花卉油脂，高端修护配方理想基底。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">修护</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">灵芝孢子油</div>
+        <div class="ing-name">灵芝孢子油</div>
+        <div class="ing-desc">高纯度破壁提取，灵芝三萜酸含量验证，修护、抗皱、舒缓三效功效检测已完成。</div>
+        <div class="ing-tags"><span class="ing-tag">修护</span><span class="ing-tag">抗皱紧致</span><span class="ing-tag">舒缓</span></div>
+      </div>
+      <div class="ing-card" onclick="openModal()">
+        <div class="ing-cat">白池花籽油</div>
+        <div class="ing-name">酶制白池花籽油</div>
+        <div class="ing-desc">极干性肤感，吸收迅速无残留，优质配方基础油，兼容各类功效成分。</div>
+        <div class="ing-tags"><span class="ing-tag">保湿</span><span class="ing-tag">轻盈</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:56px;">
+    <a href="#contact" class="btn-primary">获取完整产品目录</a>
+  </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <p class="section-label reveal">Patents</p>
+  <h2 class="section-heading reveal">专利体系——<em>知识产权护城河</em></h2>
+  <div class="patents-layout">
+    <div class="reveal">
+      <div class="patents-quote">
+        每一项专利，都源自我们对一个配方难题的深入研究与突破。
+      </div>
+      <p class="patents-body">
+        中耀博研构建了从原料制备工艺、功效配方应用到生产装备的完整专利保护体系。
+        我们自主研发高效发酵装置、中草药专用发酵系统，并持续申请原料制备与功效应用发明专利，
+        确保每一款核心原料的技术领先优势不可复制。
+      </p>
+      <div class="patent-counts">
+        <div class="patent-count-cell">
+          <div class="patent-count-n"><span class="counter" data-target="15">0</span><span>+</span></div>
+          <div class="patent-count-l">发明专利</div>
+        </div>
+        <div class="patent-count-cell">
+          <div class="patent-count-n"><span class="counter" data-target="20">0</span><span>+</span></div>
+          <div class="patent-count-l">实用新型专利</div>
+        </div>
+      </div>
+    </div>
+    <div class="patent-rows reveal">
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">一种化妆品用乳酸杆菌发酵产物的制备方法</span>
+        <span class="patent-scope">原料制备</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">一种松口蘑、松茸菌丝体发酵培养基及其发酵液的制备方法</span>
+        <span class="patent-scope">原料制备</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">具有修复皮肤屏障的香菇菌丝体发酵液的制备方法</span>
+        <span class="patent-scope">功效配方</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">用益生菌发酵制备海葡萄多糖的方法</span>
+        <span class="patent-scope">原料制备</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">山茶花籽油发酵物在透皮促渗剂中的应用</span>
+        <span class="patent-scope">应用专利</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">一种提高白藜芦醇稳定性和活性的复合物及其制备与应用</span>
+        <span class="patent-scope">功效配方</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">一种包含峨参提取物的抗蓝光皮肤护理组合物及其应用</span>
+        <span class="patent-scope">功效配方</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge inv">发明</span>
+        <span class="patent-name">一种改变皮肤微生态的后生元面膜及其制备方法</span>
+        <span class="patent-scope">应用专利</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge util">实用新型</span>
+        <span class="patent-name">一种高效发酵装置</span>
+        <span class="patent-scope">生产装备</span>
+      </div>
+      <div class="patent-row">
+        <span class="patent-badge util">实用新型</span>
+        <span class="patent-name">一种用于高浓度中草药植物发酵的发酵装置</span>
+        <span class="patent-scope">生产装备</span>
+      </div>
+      <p class="patents-more">* 以上为部分核心专利展示，完整专利清单请联系我们索取</p>
+    </div>
+  </div>
+</section>
+
+<!-- EFFICACY -->
+<section id="efficacy" style="background: var(--cream2);">
+  <div class="efficacy-intro-grid">
+    <div class="reveal">
+      <p class="section-label">Efficacy Data</p>
+      <h2 class="section-heading">功效<em>验证</em></h2>
+      <p class="efficacy-body">
+        每一个功效声称，都应有独立第三方数据支撑。
+        这是我们对品牌方最基础的承诺。<br><br>
+        中耀博研已完成41款原料的权威机构检测，涵盖功效验证与安全毒理，
+        检测报告对合作品牌方完整开放。
+      </p>
+    </div>
+    <div class="efficacy-highlights reveal">
+      <div class="efficacy-hl">
+        <div class="efficacy-hl-n">61<sup>%</sup></div>
+        <div>
+          <div class="efficacy-hl-title">豆酵源 · 8小时保湿提升率</div>
+          <div class="efficacy-hl-desc">双重保湿机制：小分子多糖锁水膜 + 氨基酸群激活水通道蛋白</div>
+          <div class="efficacy-hl-src">检验报告 No.HQ2412893</div>
+        </div>
+      </div>
+      <div class="efficacy-hl">
+        <div class="efficacy-hl-n">0<sup>刺</sup></div>
+        <div>
+          <div class="efficacy-hl-title">乳酸杆菌发酵产物 · 安全性</div>
+          <div class="efficacy-hl-desc">急性皮肤 / 多次皮肤 / 急性眼刺激三项全通过，系统毒理完整</div>
+          <div class="efficacy-hl-src">中检科（北京）测试技术有限公司</div>
+        </div>
+      </div>
+      <div class="efficacy-hl">
+        <div class="efficacy-hl-n">50<sup>%</sup></div>
+        <div>
+          <div class="efficacy-hl-title">半乳糖酵母样菌发酵产物 · 多维功效</div>
+          <div class="efficacy-hl-desc">高浓度验证，紧致抗皱祛痘舒缓四项同步，广东惠晨与欣研双机构认证</div>
+          <div class="efficacy-hl-src">双机构交叉验证</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="efficacy-cats reveal">
+    <div class="efficacy-cat">
+      <div class="efficacy-cat-n"><span class="counter" data-target="30">0</span><span>+</span></div>
+      <div class="efficacy-cat-name">保湿锁水</div>
+      <div class="efficacy-cat-label">款原料已验证</div>
+    </div>
+    <div class="efficacy-cat">
+      <div class="efficacy-cat-n"><span class="counter" data-target="15">0</span><span>+</span></div>
+      <div class="efficacy-cat-name">抗皱紧致</div>
+      <div class="efficacy-cat-label">款原料已验证</div>
+    </div>
+    <div class="efficacy-cat">
+      <div class="efficacy-cat-n"><span class="counter" data-target="12">0</span><span>+</span></div>
+      <div class="efficacy-cat-name">舒缓修护</div>
+      <div class="efficacy-cat-label">款原料已验证</div>
+    </div>
+    <div class="efficacy-cat">
+      <div class="efficacy-cat-n"><span class="counter" data-target="8">0</span><span>+</span></div>
+      <div class="efficacy-cat-name">祛痘控油</div>
+      <div class="efficacy-cat-label">款原料已验证</div>
+    </div>
+    <div class="efficacy-cat">
+      <div class="efficacy-cat-n"><span class="counter" data-target="10">0</span><span>+</span></div>
+      <div class="efficacy-cat-name">安全毒理</div>
+      <div class="efficacy-cat-label">款原料完整检测</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <p class="section-label reveal">Research Insights</p>
+  <h2 class="section-heading reveal">研究<em>洞察</em></h2>
+  <div class="insights-grid">
+    <a href="#" class="insight-card reveal">
+      <div class="insight-meta">
+        <span class="insight-tag">发酵科技</span>
+        <span class="insight-date">2026 · 03</span>
+      </div>
+      <h3 class="insight-title">海拔4718米的纳木错，藏着一株改变护肤的菌</h3>
+      <p class="insight-excerpt">专利菌株CGMCC No.26537的发现始于一次高原科考。极端环境赋予了它独特的修护基因——在高紫外、低温、低氧的极端条件下存活，意味着它对环境压力有着非凡的适应能力……</p>
+      <span class="insight-arrow">阅读全文 →</span>
+    </a>
+    <a href="#" class="insight-card reveal">
+      <div class="insight-meta">
+        <span class="insight-tag">成分解析</span>
+        <span class="insight-date">2026 · 02</span>
+      </div>
+      <h3 class="insight-title">为什么发酵大豆比普通大豆提取物贵10倍？</h3>
+      <p class="insight-excerpt">同样是大豆，普通溶剂提取得到寥寥数种活性物；专利菌株发酵转化后，代谢组学分析鉴定出614种代谢物。这背后不只是工艺的差距，更是对植物本身的重新理解……</p>
+      <span class="insight-arrow">阅读全文 →</span>
+    </a>
+    <a href="#" class="insight-card reveal">
+      <div class="insight-meta">
+        <span class="insight-tag">行业洞察</span>
+        <span class="insight-date">2026 · 01</span>
+      </div>
+      <h3 class="insight-title">配方师在选原料时，最看重的三件事</h3>
+      <p class="insight-excerpt">功效数据、安全报告、可讲的成分故事——这是我们与数十位品牌配方师深度沟通后总结的原料选型核心。原料不只是配方里的一行INCI名称，它是品牌向消费者承诺的故事……</p>
+      <span class="insight-arrow">阅读全文 →</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Get In Touch</p>
+  <h2 class="section-heading reveal">开始一次<em>原料合作对话</em></h2>
+  <div class="contact-layout">
+    <div class="reveal">
+      <h3>我们期待了解您的<br>配方需求与品牌方向</h3>
+      <div class="contact-items">
+        <div class="contact-item">
+          <span class="contact-key">电话</span>
+          <span class="contact-val">155 1092 5755</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">邮件</span>
+          <span class="contact-val">tjsmhr@sciemetics.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">地址</span>
+          <span class="contact-val">天津市西青区李七庄街<br>天祥工业区祥宪路7号</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">服务</span>
+          <span class="contact-val">样品申请 · 功效报告查询<br>定制研发咨询 · 配方技术支持</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>姓名</label>
+          <input type="text" placeholder="您的姓名">
+        </div>
+        <div class="form-group">
+          <label>公司名称</label>
+          <input type="text" placeholder="品牌方 / 工厂 / 机构">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>联系方式</label>
+          <input type="text" placeholder="手机或微信">
+        </div>
+        <div class="form-group">
+          <label>合作类型</label>
+          <select>
+            <option value="">请选择</option>
+            <option>原料样品申请</option>
+            <option>功效报告查询</option>
+            <option>定制研发咨询</option>
+            <option>配方技术支持</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>需求说明</label>
+        <textarea rows="4" placeholder="感兴趣的原料名称，或您的配方需求描述…"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('感谢您的询样申请！我们将在1个工作日内与您联系。')">提交询样申请</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">中耀博研 · 与高品质同行</span>
+  <div class="footer-right">
+    <a href="mailto:tjsmhr@sciemetics.com">tjsmhr@sciemetics.com</a>
+    <a href="tel:15510925755">155-1092-5755</a>
+    <span style="color:rgba(245,241,234,0.2);">© 2026 天津中耀博研生物医药有限公司</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalContent">
+      <p class="modal-label">Sample Request</p>
+      <h2 class="modal-title">申请原料样品</h2>
+      <p class="modal-sub">填写以下信息，我们将在1个工作日内与您联系，为您安排样品寄送。</p>
+      <div class="modal-form">
+        <input type="text" placeholder="您的姓名 *">
+        <input type="text" placeholder="公司名称 *">
+        <input type="text" placeholder="联系电话 / 微信 *">
+        <select>
+          <option value="">感兴趣的原料类别</option>
+          <option>发酵系列</option>
+          <option>东方草本</option>
+          <option>功效成分</option>
+          <option>花萃纯露</option>
+          <option>植物油脂</option>
+          <option>多款 / 其他</option>
+        </select>
+        <textarea rows="3" placeholder="具体原料名称或需求说明（选填）"></textarea>
+        <button class="modal-submit" onclick="showSuccess()">提交申请</button>
+      </div>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <span class="modal-success-icon">✦</span>
+      <h3>申请已收到</h3>
+      <p>我们将在1个工作日内通过您填写的联系方式与您联系，感谢您对中耀博研的关注。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.addEventListener('mouseenter', () => cursor.style.opacity = 1);
+document.addEventListener('mouseleave', () => cursor.style.opacity = 0);
+
+// Counter
+function animateCounter(el) {
+  const target = +el.dataset.target;
+  const dur = 1400;
+  const start = performance.now();
+  const update = now => {
+    const p = Math.min((now - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(e * target);
+    if (p < 1) requestAnimationFrame(update);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(update);
+}
+
+// Reveal observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      entry.target.querySelectorAll('.counter').forEach(animateCounter);
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Hero counters on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.hero-stats .counter').forEach(animateCounter);
+  }, 500);
+});
+
+// Tabs
+function switchIngTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ing-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Modal
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function showSuccess() {
+  document.getElementById('modalContent').style.display = 'none';
+  document.getElementById('modalSuccess').style.display = 'block';
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+</script>
+</body>
+</html>
